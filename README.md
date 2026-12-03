@@ -1,675 +1,583 @@
-# SkillSwap – Peer-to-Peer Skill Exchange Platform
+# SkillSwap â€“ Skill Exchange and Learning Platform
 
-**GitHub Repository:** https://github.com/Rakhii17/Skill-Swap_Capstone
-
-SkillSwap is a full-stack web application that connects people who want to learn new skills with people who can teach them. It provides a platform for users to share knowledge and exchange skills through a simple request-based system.
+SkillSwap is a full-stack web application that helps people learn from one another by sharing skills, discovering learning opportunities, and arranging skill-exchange sessions. Users can offer skills they know, request skills they want to learn, manage exchange requests, schedule sessions, review completed exchanges, and create personal learning roadmaps.
 
 ---
 
-# Table of Contents
+## A. Problem Statement
 
-1. [Problem Statement](#a-problem-statement)
-2. [Solution and Technology Stack](#b-solution--technology-stack)
-3. [How to Run the Application](#c-how-to-run-the-application)
-4. [Actors and User Roles](#d-actors--user-roles)
-5. [Actor-Wise API Documentation](#e-actor-wise-api-documentation)
-6. [Project Workflow](#project-workflow)
-7. [Security and Validation](#security-and-validation)
-8. [Future Enhancements](#future-enhancements)
+### Problem
 
----
+People often want to learn practical skills but may not have access to affordable learning resources, personal guidance, or a convenient way to connect with someone who already has the knowledge they need. At the same time, many people have useful skills that they could teach to others but lack a simple platform to share that knowledge through a mutual exchange.
 
-# A. Problem Statement
-
-In today's digital world, many people want to learn new skills but cannot always afford professional courses or personal trainers. At the same time, many individuals already possess useful skills that they can teach to others.
-
-There is a need for a platform where people can connect with others who have complementary skills and exchange knowledge.
-
-**SkillSwap** aims to solve this problem by providing a peer-to-peer platform where users can teach skills they know and learn skills they are interested in.
+Learning opportunities are also difficult to organize when learners and mentors have no shared place to manage requests, arrange sessions, and track their learning progress.
 
 ### Target Users
 
-- Students who want to learn new technical or non-technical skills.
-- Beginners looking for guidance from other learners.
-- Individuals who want to share their knowledge.
-- People interested in collaborative and community-based learning.
+SkillSwap is intended for:
+
+- Students who want to learn new academic, technical, or creative skills.
+- Beginners who want guidance from people with practical experience.
+- Individuals who want to teach skills they already know.
+- Learners and skill-sharers interested in mutual, peer-to-peer learning.
 
 ### Real-World Use Case
 
-For example, one user knows Java and wants to learn Python, while another user knows Python and wants to learn Java. Both users can connect through SkillSwap and exchange their knowledge.
+For example, one user may know graphic design and want to learn Java. Another user may know Java and want to learn graphic design. They can discover each other's skills, send an exchange request, accept the request, schedule a learning session, and review the completed exchange.
 
-This creates a learning environment where users can teach and learn from each other.
+### Why SkillSwap Is Needed
+
+SkillSwap brings skill discovery, peer-to-peer exchange, session coordination, feedback, and personal learning progress into one application. It encourages collaborative learning and makes it easier for users to both teach and learn.
 
 ---
 
-# B. Solution & Technology Stack
+## B. Solution & Technology Stack
 
-## Proposed Solution
+### Proposed Solution
 
-SkillSwap is a full-stack web application that allows users to create accounts, add skills they can teach or want to learn, explore skills shared by other users, and send skill exchange requests.
+SkillSwap provides a centralized platform where registered users can list skills they can teach or want to learn. Users can browse and search available skills, send exchange requests, manage incoming and outgoing requests, schedule sessions after an exchange is accepted, and leave feedback after an exchange is completed. The Learning Roadmap feature allows each user to create learning goals, divide them into milestones, and track completion progress.
 
-Users can manage incoming and outgoing requests and update the status of an exchange.
+### Implemented Features
 
-## Features Implemented
+1. **User Registration and Login** â€“ Users can create an account and log in. Passwords are hashed before storage, and successful login returns a JSON Web Token (JWT).
+2. **User Profile** â€“ Authenticated users can view their profile information.
+3. **Add and Manage Skills** â€“ Users can add skills they can teach or want to learn, and update or delete their own skill listings.
+4. **Explore and Search Skills** â€“ Users can browse all listed skills and search by skill name, category, or description.
+5. **Skill Exchange Requests** â€“ Users can send requests to exchange skills, view requests they sent or received, and accept or reject incoming pending requests.
+6. **Exchange Completion** â€“ Participants can mark an accepted exchange as completed.
+7. **Session Scheduling** â€“ Participants can schedule a session for an accepted exchange, provide a date, duration, and optional meeting link, and view their sessions.
+8. **Session Status Management** â€“ Participants can change a session status to `scheduled`, `completed`, or `cancelled`.
+9. **Ratings and Reviews API** â€“ The backend provides an endpoint for a participant to review the other participant after an exchange is completed, and a public endpoint to view reviews received by a user.
+10. **Learning Roadmaps** â€“ Users can create personal learning roadmaps with a title, description, duration, and milestones. They can mark milestones complete or incomplete and delete their own roadmaps.
+11. **Dashboard and Theme** â€“ The React interface provides dashboard sections for skills, requests, sessions, and roadmaps, along with a light/dark theme option.
 
-1. **User Registration:** New users can create an account.
-2. **User Login:** Existing users can log in using their email and password.
-3. **Password Hashing:** Passwords are securely hashed using bcrypt.
-4. **JWT Authentication:** JSON Web Tokens are used to authenticate users.
-5. **User Profile:** Authenticated users can access their profile.
-6. **Add Skills:** Users can add skills they want to teach or learn.
-7. **Explore Skills:** Users can view skills added by other users.
-8. **Search Skills:** Users can search skills using keywords.
-9. **Update Skills:** Users can update their own skill information.
-10. **Delete Skills:** Users can delete their own skills.
-11. **Send Exchange Requests:** Users can request an exchange with another user.
-12. **Manage Requests:** Users can view incoming and outgoing exchange requests.
-13. **Accept or Reject Requests:** The receiver can accept or reject a pending request.
-14. **Complete Exchange:** Either participant can mark an accepted exchange as completed.
-15. **Interactive Frontend:** The interface includes animated cards, buttons, notifications, statistics, floating background effects, and a dark mode toggle.
+### Technology Stack
 
-## Technology Stack
+| Layer / Purpose | Technology | How It Is Used |
+|---|---|---|
+| Frontend | React.js | Builds the interactive user interface and dashboard. |
+| Frontend build tool | Vite | Runs the frontend development server and creates production builds. |
+| Styling | CSS | Styles the authentication pages, dashboard, forms, cards, and responsive layouts. |
+| API communication | Axios | Sends HTTP requests from the frontend to the backend. |
+| Backend runtime | Node.js | Runs the server-side JavaScript application. |
+| Backend framework | Express.js | Defines REST API routes and handles HTTP requests and responses. |
+| Database | MongoDB Atlas / MongoDB | Stores users, skills, exchanges, sessions, reviews, and roadmaps. |
+| Database ODM | Mongoose | Defines schemas, validates documents, and communicates with MongoDB. |
+| Authentication | JSON Web Token (JWT) | Authenticates protected API requests using Bearer tokens. |
+| Password security | bcryptjs | Hashes passwords during registration and compares passwords during login. |
+| Cross-origin requests | CORS | Allows the frontend development server to communicate with the backend. |
+| Development utility | Nodemon | Restarts the backend automatically when source files change. |
+| Code editor | Visual Studio Code | Used for project development and debugging. |
+| API testing | Postman / Thunder Client | Can be used to test backend endpoints. |
+| Version control | Git | Tracks source-code changes. |
+| Source hosting | GitHub | Hosts the project repository. |
 
-| Technology | Purpose |
-|---|---|
-| React.js | Building the frontend user interface |
-| Vite | Frontend development server and build tool |
-| Node.js | JavaScript runtime for backend |
-| Express.js | Creating REST APIs |
-| MongoDB | Storing application data |
-| Mongoose | MongoDB object modeling |
-| JWT | User authentication |
-| bcryptjs | Password hashing |
-| Axios | Making API requests from frontend |
-| React Router DOM | Frontend navigation |
-| dotenv | Managing environment variables |
-| CORS | Enabling frontend-backend communication |
-| Git & GitHub | Version control and source code hosting |
-
-## How Technologies Work Together
-
-- React provides the user interface and displays application data.
-- Axios sends HTTP requests from the frontend to the backend.
-- Express handles API requests and responses.
-- Node.js runs the backend application.
-- MongoDB stores user, skill, and exchange information.
-- Mongoose defines schemas and communicates with MongoDB.
-- bcryptjs hashes passwords before storing them.
-- JWT verifies the identity of authenticated users.
-- dotenv stores configuration values such as the database connection string and JWT secret.
-
-## Application Architecture
+### Application Architecture
 
 ```text
-             SkillSwap Application
-                      |
-          +-----------+-----------+
-          |                       |
-      Frontend                 Backend
-       React                  Node.js
-        Vite                  Express
-          |                       |
-        Axios  ------------> REST APIs
-                                  |
-                           Authentication
-                               JWT
-                                  |
-                              Mongoose
-                                  |
-                              MongoDB
+User's Browser
+      |
+      v
+React + Vite Frontend
+      |
+      | Axios HTTP requests (/api)
+      | JWT Bearer token for protected routes
+      v
+Node.js + Express Backend
+      |
+      | Mongoose
+      v
+MongoDB Database
+  | Users
+  | Skills
+  | Exchanges
+  | Sessions
+  | Reviews
+  | Roadmaps
 ```
+
+The frontend handles the user interface. It sends requests to the Express backend through REST API endpoints. The backend validates requests, checks JWT authentication for protected routes, applies application logic, and uses Mongoose to read or write data in MongoDB.
 
 ---
 
-# C. How to Run the Application
+## C. How to Run the Application
 
-## 1. Prerequisites
+Follow these instructions to run SkillSwap on a local computer.
+
+### 1. Prerequisites
 
 Install the following software:
 
-- Node.js (LTS version recommended)
-- npm (comes with Node.js)
-- MongoDB Atlas account or local MongoDB installation
-- Git
-- Visual Studio Code (recommended)
+- **Node.js** (18 or later recommended)
+- **npm** (installed with Node.js)
+- **Git**
+- **Visual Studio Code** or another code editor
+- A **MongoDB Atlas** account and database cluster, or a locally running MongoDB server
+- A web browser
 
-Check whether Node.js and npm are installed:
+Check Node.js and npm installation:
 
 ```bash
 node -v
 npm -v
 ```
 
-## 2. Clone the Repository
-
-Open a terminal and run:
+### 2. Clone the GitHub Repository
 
 ```bash
 git clone https://github.com/Rakhii17/Skill-Swap_Capstone.git
-```
-
-Move into the project directory:
-
-```bash
 cd Skill-Swap_Capstone
 ```
 
-## 3. Project Structure
+If you downloaded the source ZIP instead of cloning, open the extracted `Skill-Swap-Capstone` folder. If the repository URL or folder name changes, use the current values shown on GitHub.
 
-```text
-Skill-Swap_Capstone/
-│
-├── backend/
-│   ├── config/
-│   │   └── db.js
-│   │
-│   ├── controllers/
-│   │   ├── userController.js
-│   │   ├── skillController.js
-│   │   └── exchangeController.js
-│   │
-│   ├── middleware/
-│   │   └── authMiddleware.js
-│   │
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Skill.js
-│   │   └── Exchange.js
-│   │
-│   ├── routes/
-│   │   ├── userRoutes.js
-│   │   ├── skillRoutes.js
-│   │   └── exchangeRoutes.js
-│   │
-│   ├── app.js
-│   ├── server.js
-│   ├── package.json
-│   └── .env
-│
-├── frontend/
-│   ├── src/
-│   │   ├── services/
-│   │   │   └── api.js
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── main.jsx
-│   │
-│   ├── package.json
-│   └── index.html
-│
-└── README.md
-```
+### 3. Configure the Backend
 
-*Note: This structure shows the main project files. Additional files may be present in the actual repository.*
-
-## 4. Install Backend Dependencies
-
-Open a terminal:
+Open a terminal in the project root and move into the backend folder:
 
 ```bash
 cd backend
 npm install
 ```
 
-## 5. Configure Environment Variables
-
-Create a `.env` file inside the backend directory.
-
-Add the following variables:
+Create a file named `.env` inside the `backend` folder. Add the following variables with your own values:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_private_jwt_secret
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/<database-name>
+JWT_SECRET=<your-long-random-secret>
 ```
 
-**Important:**
+Replace the placeholders with your MongoDB Atlas connection string and a strong private JWT secret. If using a local MongoDB server, set `MONGO_URI` to your local connection string, for example:
 
-- Replace `your_mongodb_connection_string` with your MongoDB connection string.
-- Replace `your_private_jwt_secret` with a private secret value.
-- Never upload the actual `.env` file or secret credentials to GitHub.
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/skillswap
+```
 
-## 6. Database Setup
+**Important:** Never commit the real `.env` file, MongoDB password, or JWT secret to GitHub. Keep these values private. The backend loads environment variables through `dotenv` when `server.js` starts.
 
-SkillSwap uses MongoDB as its database.
-
-You can use MongoDB Atlas or a local MongoDB installation.
-
-For MongoDB Atlas:
-
-1. Create a MongoDB Atlas account.
-2. Create a database cluster.
-3. Configure database access credentials.
-4. Allow your development IP address in Network Access.
-5. Copy the MongoDB connection string.
-6. Add the connection string to `MONGO_URI` in the backend `.env` file.
-
-The application uses Mongoose to connect to MongoDB and manage database records.
-
-## 7. Start the Backend Server
-
-From the backend directory, run:
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The backend server runs at:
+The backend uses port `5000` by default. A successful startup should show a MongoDB connection message and the server port in the terminal.
 
-```text
-http://localhost:5000
-```
+### 4. Configure and Run the Frontend
 
-## 8. Install Frontend Dependencies
-
-Open another terminal:
+Open a **second terminal** from the project root:
 
 ```bash
 cd frontend
 npm install
-```
-
-## 9. Start the Frontend
-
-Run:
-
-```bash
 npm run dev
 ```
 
-The frontend runs at:
+Vite normally starts the frontend at:
 
 ```text
-http://localhost:5173/
+http://localhost:5173
 ```
 
-## 10. Access the Application
-
-Open the following URL in your browser:
-
-**Frontend:** http://localhost:5173/
-
-**Backend:** http://localhost:5000/
-
-**Health Check:** http://localhost:5000/api/health
-
-Keep both frontend and backend terminals running while using the application.
-
----
-
-# D. Actors / User Roles
-
-SkillSwap currently has one primary actor: **Registered User**.
-
-The same user can act as both a skill provider and a skill learner depending on the exchange.
-
-## 1. Registered User
-
-A registered user can:
-
-- Register and log in to the application.
-- Access their profile.
-- Add skills they can teach.
-- Add skills they want to learn.
-- Explore skills added by other users.
-- Search for skills using keywords.
-- Update or delete their own skills.
-- Send exchange requests to other users.
-- View incoming and outgoing exchange requests.
-- Accept or reject incoming pending requests.
-- Mark an accepted exchange as completed.
-
-## 2. Skill Provider
-
-A skill provider is a registered user who offers a skill to another user.
-
-Responsibilities:
-
-- Add skills with the `teach` type.
-- Receive exchange requests from interested users.
-- Accept or reject requests.
-- Participate in the agreed skill exchange.
-
-## 3. Skill Learner
-
-A skill learner is a registered user who wants to learn a particular skill.
-
-Responsibilities:
-
-- Add skills with the `learn` type.
-- Explore skills offered by other users.
-- Send exchange requests.
-- Track the status of requests.
-
-**Note:** Skill Provider and Skill Learner are functional roles, not separate account types. A registered user can perform both roles.
-
----
-
-# E. Actor-Wise API Documentation
-
-**Base URL:**
+Open this URL in your browser. The frontend Axios configuration currently sends API requests to:
 
 ```text
-http://localhost:5000
+http://localhost:5000/api
+```
+
+Make sure the backend is running before using features that require database access.
+
+### 5. Backend URLs
+
+| URL | Purpose |
+|---|---|
+| `http://localhost:5000` | Backend welcome endpoint |
+| `http://localhost:5000/api/health` | Backend health check |
+| `http://localhost:5000/api` | Base path for API routes |
+| `http://localhost:5173` | Frontend application (default Vite URL) |
+
+### 6. Running Both Parts
+
+Keep two terminals open:
+
+- Terminal 1: `backend` folder â†’ `npm run dev`
+- Terminal 2: `frontend` folder â†’ `npm run dev`
+
+To create a production frontend build, run this from the `frontend` folder:
+
+```bash
+npm run build
+```
+
+---
+
+## D. Actors / User Roles
+
+### 1. Registered User
+
+The registered user is the main actor of SkillSwap. The default role stored in the User model is `user`.
+
+**Responsibilities and permissions:**
+
+- Register and log in to the application.
+- View their own profile.
+- Add skills they can teach or want to learn.
+- Browse and search skills listed by users.
+- Update or delete only their own skill listings.
+- Send skill exchange requests to other users.
+- View requests in which they are the sender or receiver.
+- Accept or reject pending requests they receive.
+- Mark an accepted exchange as completed when they participate in it.
+- Schedule sessions for accepted exchanges in which they participate.
+- View sessions associated with their own exchanges and update their session status.
+- Submit a review for the other participant after an exchange is completed.
+- View reviews received by a user.
+- Create, view, update milestone completion, and delete their own learning roadmaps.
+
+### 2. Admin Role (Model-Level Role)
+
+The User schema includes an `admin` value in its `role` field, in addition to `user`. However, the current application routes do not define a separate admin dashboard or admin-only management endpoints. The documented application workflows are user-facing; the presence of the `admin` role in the schema should not be interpreted as a complete admin module.
+
+### 3. Guest / Unauthenticated Visitor
+
+A visitor who has not logged in can:
+
+- Open the application.
+- Register a new account.
+- Log in to an existing account.
+- Browse all public skill listings and use the public skill search endpoint.
+- Check the backend health endpoint.
+
+Protected operations require a valid JWT access token.
+
+---
+
+## E. Actor-Wise API Documentation
+
+### Base URL
+
+For local development:
+
+```text
+http://localhost:5000/api
 ```
 
 ### Authentication
 
-Protected APIs require a valid JWT token in the Authorization header.
+The registration and login endpoints are public. Login returns a JWT token. For protected endpoints, include the token in the HTTP request header:
 
-```text
+```http
 Authorization: Bearer <JWT_TOKEN>
 ```
 
-## Actor 1: Registered User
+The backend `protect` middleware verifies the token and makes the decoded user information available to controllers. Requests without a token or with an invalid/expired token receive HTTP `401 Unauthorized`.
 
-### 1. Register User
+### E1. Guest / Public APIs
 
-| Detail | Description |
-|---|---|
-| Method | POST |
-| Endpoint | `/api/users/register` |
-| Authentication | Not required |
-| Purpose | Creates a new user account |
+| Method | Endpoint | Purpose | Authentication |
+|---|---|---|---|
+| GET | `/` | Welcome message from the backend. | Not required |
+| GET | `/api/health` | Check backend health. | Not required |
+| POST | `/api/users/register` | Register a new user. | Not required |
+| POST | `/api/users/login` | Log in and receive a JWT. | Not required |
+| GET | `/api/skills` | Browse all skill listings. | Not required |
+| GET | `/api/skills/search?keyword=java` | Search skills by name, category, or description. | Not required |
+| GET | `/api/reviews/:userId` | View reviews received by a user. | Not required |
 
-**Example Request:**
+#### 1. Register a User
+
+**Request**
+
+```http
+POST /api/users/register
+Content-Type: application/json
+```
 
 ```json
 {
-  "name": "Rakhi",
-  "email": "rakhi@example.com",
-  "password": "your_password",
-  "bio": "I enjoy learning programming."
+  "name": "Aarav Sharma",
+  "email": "aarav@example.com",
+  "password": "StrongPassword123"
 }
 ```
 
-**Expected Response (illustrative):**
+**Successful response â€“ HTTP 201**
 
 ```json
 {
-  "message": "User registered successfully"
+  "success": true,
+  "message": "User registered successfully",
+  "user": {
+    "id": "<user_id>",
+    "name": "Aarav Sharma",
+    "email": "aarav@example.com"
+  }
 }
 ```
 
-### 2. Login User
+#### 2. Login
 
-| Detail | Description |
-|---|---|
-| Method | POST |
-| Endpoint | `/api/users/login` |
-| Authentication | Not required |
-| Purpose | Authenticates an existing user |
+**Request**
 
-**Example Request:**
+```http
+POST /api/users/login
+Content-Type: application/json
+```
 
 ```json
 {
-  "email": "rakhi@example.com",
-  "password": "your_password"
+  "email": "aarav@example.com",
+  "password": "StrongPassword123"
 }
 ```
 
-**Expected Response (illustrative):**
+**Successful response â€“ HTTP 200**
 
 ```json
 {
+  "success": true,
   "message": "Login successful",
-  "token": "<JWT_TOKEN>"
+  "token": "<JWT_TOKEN>",
+  "user": {
+    "id": "<user_id>",
+    "name": "Aarav Sharma",
+    "email": "aarav@example.com",
+    "role": "user"
+  }
 }
 ```
 
-The returned token is used to access protected APIs.
+#### 3. Browse Skills
 
-### 3. View User Profile
+**Request**
 
-| Detail | Description |
-|---|---|
-| Method | GET |
-| Endpoint | `/api/users/profile` |
-| Authentication | Required |
-| Purpose | Retrieves the authenticated user's profile |
+```http
+GET /api/skills
+```
 
-**Example Request:**
+**Successful response â€“ HTTP 200**
+
+```json
+{
+  "success": true,
+  "count": 1,
+  "skills": [
+    {
+      "_id": "<skill_id>",
+      "skillName": "Java Programming",
+      "description": "Can teach Java fundamentals and OOP.",
+      "category": "Programming",
+      "type": "teach",
+      "level": "Intermediate",
+      "user": {
+        "_id": "<user_id>",
+        "name": "Aarav Sharma",
+        "email": "aarav@example.com"
+      }
+    }
+  ]
+}
+```
+
+#### 4. Search Skills
+
+**Request**
+
+```http
+GET /api/skills/search?keyword=java
+```
+
+**Successful response â€“ HTTP 200**
+
+```json
+{
+  "success": true,
+  "count": 1,
+  "skills": [
+    {
+      "_id": "<skill_id>",
+      "skillName": "Java Programming",
+      "category": "Programming",
+      "description": "Can teach Java fundamentals and OOP.",
+      "type": "teach",
+      "level": "Intermediate",
+      "user": {
+        "_id": "<user_id>",
+        "name": "Aarav Sharma",
+        "email": "aarav@example.com"
+      }
+    }
+  ]
+}
+```
+
+#### 5. View Reviews for a User
+
+**Request**
+
+```http
+GET /api/reviews/<user_id>
+```
+
+**Successful response â€“ HTTP 200**
+
+```json
+{
+  "success": true,
+  "reviews": [
+    {
+      "_id": "<review_id>",
+      "exchange": "<exchange_id>",
+      "reviewer": {
+        "_id": "<reviewer_id>",
+        "name": "Aarav Sharma"
+      },
+      "reviewee": "<user_id>",
+      "rating": 5,
+      "comment": "A helpful and friendly learning session."
+    }
+  ]
+}
+```
+
+### E2. Authenticated User APIs
+
+All endpoints in this section require:
+
+```http
+Authorization: Bearer <JWT_TOKEN>
+```
+
+#### User Profile
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/users/profile` | Get the logged-in user's profile (password is excluded). |
+
+**Request**
 
 ```http
 GET /api/users/profile
 Authorization: Bearer <JWT_TOKEN>
 ```
 
-**Expected Response (illustrative):**
+**Successful response â€“ HTTP 200**
 
 ```json
 {
-  "name": "Rakhi",
-  "email": "rakhi@example.com"
+  "success": true,
+  "user": {
+    "_id": "<user_id>",
+    "name": "Aarav Sharma",
+    "email": "aarav@example.com",
+    "bio": "Interested in programming and design.",
+    "location": "India",
+    "role": "user",
+    "isActive": true
+  }
 }
 ```
 
----
+#### Skills Management
 
-## Actor 2: Skill Provider / Skill Learner
+| Method | Endpoint | Purpose | Authorization |
+|---|---|---|---|
+| POST | `/api/skills` | Add a skill listing. | Logged-in user |
+| PUT | `/api/skills/:id` | Update a skill listing. | Owner of the skill |
+| DELETE | `/api/skills/:id` | Delete a skill listing. | Owner of the skill |
 
-### 1. Add a Skill
+**Add skill request**
 
-| Detail | Description |
-|---|---|
-| Method | POST |
-| Endpoint | `/api/skills` |
-| Authentication | Required |
-| Purpose | Adds a skill to the user's account |
-
-**Example Request:**
+```http
+POST /api/skills
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+```
 
 ```json
 {
-  "skillName": "Java",
-  "description": "I can teach Java basics",
-  "category": "Programming",
+  "skillName": "Graphic Design",
+  "description": "Can teach design fundamentals and Canva.",
+  "category": "Design",
   "type": "teach",
-  "level": "Beginner"
+  "level": "Intermediate"
 }
 ```
 
-For a skill the user wants to learn, use `"type": "learn"`.
+`type` accepts `teach` or `learn`. `level` accepts `Beginner`, `Intermediate`, or `Advanced`.
 
-**Expected Response (illustrative):**
+**Successful response â€“ HTTP 201**
 
 ```json
 {
-  "message": "Skill added successfully"
-}
-```
-
-### 2. View All Skills
-
-| Detail | Description |
-|---|---|
-| Method | GET |
-| Endpoint | `/api/skills` |
-| Authentication | Not required |
-| Purpose | Retrieves available skills |
-
-**Example Request:**
-
-```http
-GET /api/skills
-```
-
-**Expected Response (illustrative):**
-
-```json
-[
-  {
-    "skillName": "Java",
-    "description": "I can teach Java basics",
-    "category": "Programming",
+  "success": true,
+  "message": "Skill added successfully",
+  "skill": {
+    "_id": "<skill_id>",
+    "user": "<user_id>",
+    "skillName": "Graphic Design",
+    "description": "Can teach design fundamentals and Canva.",
+    "category": "Design",
     "type": "teach",
-    "level": "Beginner"
+    "level": "Intermediate"
   }
-]
+}
 ```
 
-### 3. Search Skills
+For update, send the fields to change to `PUT /api/skills/:id`. For delete, send `DELETE /api/skills/:id`. The backend checks ownership and returns `403 Forbidden` if a user attempts to modify another user's skill.
 
-| Detail | Description |
-|---|---|
-| Method | GET |
-| Endpoint | `/api/skills/search?keyword=Java` |
-| Authentication | Not required |
-| Purpose | Searches skills by keyword |
+#### Skill Exchange Requests
 
-**Example Request:**
+| Method | Endpoint | Purpose | Authorization |
+|---|---|---|---|
+| POST | `/api/exchanges` | Send an exchange request. | Logged-in user |
+| GET | `/api/exchanges` | View requests sent or received by the logged-in user. | Logged-in user |
+| PUT | `/api/exchanges/:id` | Accept, reject, or complete an exchange request. | Request participant; status rules apply |
+
+**Send exchange request**
 
 ```http
-GET /api/skills/search?keyword=Java
+POST /api/exchanges
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
 ```
 
-**Expected Response (illustrative):**
+```json
+{
+  "receiver": "<receiver_user_id>",
+  "skillOffered": "<my_skill_id>",
+  "skillRequested": "<other_user_skill_id>",
+  "message": "I would like to exchange skills!"
+}
+```
+
+The offered skill must belong to the logged-in sender, and the requested skill must belong to the receiver.
+
+**Successful response â€“ HTTP 201**
 
 ```json
-[
-  {
-    "skillName": "Java",
-    "category": "Programming",
-    "type": "teach",
-    "level": "Beginner"
+{
+  "success": true,
+  "message": "Exchange request sent",
+  "exchange": {
+    "_id": "<exchange_id>",
+    "sender": "<sender_user_id>",
+    "receiver": "<receiver_user_id>",
+    "skillOffered": "<my_skill_id>",
+    "skillRequested": "<other_user_skill_id>",
+    "message": "I would like to exchange skills!",
+    "status": "pending"
   }
-]
+}
 ```
 
-### 4. Update Own Skill
-
-| Detail | Description |
-|---|---|
-| Method | PUT |
-| Endpoint | `/api/skills/:id` |
-| Authentication | Required |
-| Purpose | Updates a skill owned by the authenticated user |
-
-**Example Request:**
+**Update request status**
 
 ```http
-PUT /api/skills/SKILL_ID
+PUT /api/exchanges/<exchange_id>
 Authorization: Bearer <JWT_TOKEN>
-```
-
-```json
-{
-  "skillName": "Advanced Java",
-  "description": "I can teach Java programming concepts",
-  "category": "Programming",
-  "type": "teach",
-  "level": "Advanced"
-}
-```
-
-**Expected Response (illustrative):**
-
-```json
-{
-  "message": "Skill updated successfully"
-}
-```
-
-### 5. Delete Own Skill
-
-| Detail | Description |
-|---|---|
-| Method | DELETE |
-| Endpoint | `/api/skills/:id` |
-| Authentication | Required |
-| Purpose | Deletes a skill owned by the authenticated user |
-
-**Example Request:**
-
-```http
-DELETE /api/skills/SKILL_ID
-Authorization: Bearer <JWT_TOKEN>
-```
-
-**Expected Response (illustrative):**
-
-```json
-{
-  "message": "Skill deleted successfully"
-}
-```
-
----
-
-## Actor 3: Exchange Participants
-
-### 1. Send Exchange Request
-
-| Detail | Description |
-|---|---|
-| Method | POST |
-| Endpoint | `/api/exchanges` |
-| Authentication | Required |
-| Purpose | Sends a skill exchange request to another user |
-
-**Example Request:**
-
-```json
-{
-  "receiver": "RECEIVER_USER_ID",
-  "skillOffered": "OFFERED_SKILL_ID",
-  "skillRequested": "REQUESTED_SKILL_ID",
-  "message": "I can teach Java if you can teach Python."
-}
-```
-
-**Expected Response (illustrative):**
-
-```json
-{
-  "message": "Exchange request sent successfully"
-}
-```
-
-The backend verifies that the offered skill belongs to the sender and the requested skill belongs to the receiver.
-
-### 2. View My Exchange Requests
-
-| Detail | Description |
-|---|---|
-| Method | GET |
-| Endpoint | `/api/exchanges` |
-| Authentication | Required |
-| Purpose | Retrieves incoming and outgoing exchange requests |
-
-**Example Request:**
-
-```http
-GET /api/exchanges
-Authorization: Bearer <JWT_TOKEN>
-```
-
-**Expected Response (illustrative):**
-
-```json
-[
-  {
-    "status": "pending",
-    "message": "I can teach Java if you can teach Python."
-  }
-]
-```
-
-### 3. Update Exchange Request Status
-
-| Detail | Description |
-|---|---|
-| Method | PUT |
-| Endpoint | `/api/exchanges/:id` |
-| Authentication | Required |
-| Purpose | Accepts, rejects, or completes an exchange |
-
-**Example Request – Accept:**
-
-```http
-PUT /api/exchanges/EXCHANGE_ID
-Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
 ```
 
 ```json
@@ -678,15 +586,74 @@ Authorization: Bearer <JWT_TOKEN>
 }
 ```
 
-**Example Request – Reject:**
+Allowed status values are `accepted`, `rejected`, and `completed`. The receiver can accept or reject a pending request. Either participant can mark an accepted request as completed.
+
+**Successful response â€“ HTTP 200**
 
 ```json
 {
-  "status": "rejected"
+  "success": true,
+  "message": "Request status updated",
+  "request": {
+    "_id": "<exchange_id>",
+    "sender": "<sender_user_id>",
+    "receiver": "<receiver_user_id>",
+    "status": "accepted"
+  }
 }
 ```
 
-**Example Request – Complete:**
+#### Session Scheduling
+
+| Method | Endpoint | Purpose | Authorization |
+|---|---|---|---|
+| POST | `/api/sessions` | Schedule a session for an accepted exchange. | Participant in the exchange |
+| GET | `/api/sessions` | View sessions associated with the logged-in user's exchanges. | Logged-in user |
+| PATCH | `/api/sessions/:id` | Change a session status. | Participant in the exchange |
+
+**Create a session**
+
+```http
+POST /api/sessions
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+```
+
+```json
+{
+  "exchange": "<accepted_exchange_id>",
+  "date": "2026-12-15T10:30:00.000Z",
+  "duration": 60,
+  "meetingLink": "https://example.com/meeting"
+}
+```
+
+The exchange must exist, have `accepted` status, and include the logged-in user as sender or receiver. Duration is in minutes; the backend defaults it to 60 when omitted. The meeting link is optional.
+
+**Successful response â€“ HTTP 201**
+
+```json
+{
+  "success": true,
+  "message": "Session scheduled successfully",
+  "session": {
+    "_id": "<session_id>",
+    "exchange": "<accepted_exchange_id>",
+    "date": "2026-12-15T10:30:00.000Z",
+    "duration": 60,
+    "meetingLink": "https://example.com/meeting",
+    "status": "scheduled"
+  }
+}
+```
+
+**Update session status**
+
+```http
+PATCH /api/sessions/<session_id>
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+```
 
 ```json
 {
@@ -694,81 +661,261 @@ Authorization: Bearer <JWT_TOKEN>
 }
 ```
 
-**Expected Response (illustrative):**
+Allowed status values are `scheduled`, `completed`, and `cancelled`. Only a participant in the associated exchange can update the session.
+
+**Successful response â€“ HTTP 200**
 
 ```json
 {
-  "message": "Exchange request status updated successfully"
+  "success": true,
+  "message": "Session status updated successfully",
+  "session": {
+    "_id": "<session_id>",
+    "exchange": "<accepted_exchange_id>",
+    "status": "completed"
+  }
 }
 ```
 
-### Authorization Rules
+#### Ratings and Reviews
 
-- Only the receiver can accept or reject a pending request.
-- Either participant can mark an accepted exchange as completed.
-- Only valid status values are accepted: `accepted`, `rejected`, and `completed`.
-
----
-
-## API Summary Table
-
-| Actor | Method | Endpoint | Purpose |
+| Method | Endpoint | Purpose | Authorization |
 |---|---|---|---|
-| User | POST | `/api/users/register` | Register |
-| User | POST | `/api/users/login` | Login |
-| User | GET | `/api/users/profile` | View profile |
-| Skill Provider/Learner | POST | `/api/skills` | Add skill |
-| Skill Provider/Learner | GET | `/api/skills` | View all skills |
-| Skill Provider/Learner | GET | `/api/skills/search?keyword=Java` | Search skills |
-| Skill Provider/Learner | PUT | `/api/skills/:id` | Update own skill |
-| Skill Provider/Learner | DELETE | `/api/skills/:id` | Delete own skill |
-| Exchange Participant | POST | `/api/exchanges` | Send request |
-| Exchange Participant | GET | `/api/exchanges` | View requests |
-| Exchange Participant | PUT | `/api/exchanges/:id` | Update request status |
+| POST | `/api/reviews` | Submit a review for the other participant. | Participant in a completed exchange |
+| GET | `/api/reviews/:userId` | View reviews received by a user. | Public |
+
+**Add a review**
+
+```http
+POST /api/reviews
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+```
+
+```json
+{
+  "exchange": "<completed_exchange_id>",
+  "reviewee": "<other_participant_user_id>",
+  "rating": 5,
+  "comment": "A helpful and friendly learning experience."
+}
+```
+
+The exchange must be completed. The reviewer must be one of its participants, the reviewee must be the other participant, and a user can submit only one review for the same exchange. The rating is stored on a 1â€“5 scale.
+
+**Successful response â€“ HTTP 201**
+
+```json
+{
+  "success": true,
+  "message": "Review added successfully",
+  "review": {
+    "_id": "<review_id>",
+    "exchange": "<completed_exchange_id>",
+    "reviewer": "<reviewer_user_id>",
+    "reviewee": "<other_participant_user_id>",
+    "rating": 5,
+    "comment": "A helpful and friendly learning experience."
+  }
+}
+```
+
+#### Learning Roadmaps
+
+| Method | Endpoint | Purpose | Authorization |
+|---|---|---|---|
+| POST | `/api/roadmaps` | Create a personal learning roadmap. | Logged-in user |
+| GET | `/api/roadmaps` | Get the logged-in user's roadmaps. | Logged-in user |
+| PATCH | `/api/roadmaps/:id/milestones/:milestoneId` | Mark a milestone complete or incomplete. | Owner of the roadmap |
+| DELETE | `/api/roadmaps/:id` | Delete a roadmap. | Owner of the roadmap |
+
+**Create a roadmap**
+
+```http
+POST /api/roadmaps
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+```
+
+```json
+{
+  "title": "Learn Java in 30 Days",
+  "description": "Learn Java fundamentals and object-oriented programming.",
+  "duration": 30,
+  "milestones": [
+    { "title": "Learn Java basics" },
+    { "title": "Practice loops and conditions" },
+    { "title": "Learn arrays and strings" },
+    { "title": "Understand OOP concepts" },
+    { "title": "Build a mini project" }
+  ]
+}
+```
+
+**Successful response â€“ HTTP 201**
+
+```json
+{
+  "success": true,
+  "message": "Roadmap created successfully",
+  "roadmap": {
+    "_id": "<roadmap_id>",
+    "user": "<user_id>",
+    "title": "Learn Java in 30 Days",
+    "description": "Learn Java fundamentals and object-oriented programming.",
+    "duration": 30,
+    "milestones": [
+      {
+        "_id": "<milestone_id>",
+        "title": "Learn Java basics",
+        "completed": false
+      }
+    ]
+  }
+}
+```
+
+**Update milestone completion**
+
+```http
+PATCH /api/roadmaps/<roadmap_id>/milestones/<milestone_id>
+Authorization: Bearer <JWT_TOKEN>
+Content-Type: application/json
+```
+
+```json
+{
+  "completed": true
+}
+```
+
+**Successful response â€“ HTTP 200**
+
+```json
+{
+  "success": true,
+  "message": "Milestone updated successfully",
+  "roadmap": {
+    "_id": "<roadmap_id>",
+    "milestones": [
+      {
+        "_id": "<milestone_id>",
+        "title": "Learn Java basics",
+        "completed": true
+      }
+    ]
+  }
+}
+```
+
+**Delete a roadmap**
+
+```http
+DELETE /api/roadmaps/<roadmap_id>
+Authorization: Bearer <JWT_TOKEN>
+```
+
+**Successful response â€“ HTTP 200**
+
+```json
+{
+  "success": true,
+  "message": "Roadmap deleted successfully"
+}
+```
+
+### Common HTTP Status Codes
+
+| Status Code | Meaning | Example |
+|---|---|---|
+| 200 | OK | A profile, list, or resource was retrieved or updated successfully. |
+| 201 | Created | A user, skill, exchange request, session, review, or roadmap was created. |
+| 400 | Bad Request | Required information is missing or a supplied value/status is invalid. |
+| 401 | Unauthorized | JWT token is missing, invalid, or expired. |
+| 403 | Forbidden | The authenticated user is not allowed to perform the requested action. |
+| 404 | Not Found | The requested resource or API route does not exist. |
+| 500 | Internal Server Error | An unexpected server-side error occurred. |
 
 ---
 
-# Project Workflow
+## Project Folder Structure
 
-1. A new user registers on SkillSwap.
-2. The user logs in and receives a JWT token.
-3. The user adds skills they can teach or want to learn.
-4. Other users explore or search available skills.
-5. A user sends an exchange request by selecting the skill they offer and the skill they want.
-6. The receiver views the incoming request.
-7. The receiver accepts or rejects the request.
-8. After an accepted exchange is completed, either participant can update its status to completed.
+```text
+Skill-Swap-Capstone/
+â”‚
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ config/
+â”‚   â”‚   â””â”€â”€ db.js
+â”‚   â”œâ”€â”€ controllers/
+â”‚   â”‚   â”œâ”€â”€ exchangeController.js
+â”‚   â”‚   â”œâ”€â”€ healthController.js
+â”‚   â”‚   â”œâ”€â”€ reviewController.js
+â”‚   â”‚   â”œâ”€â”€ roadmapController.js
+â”‚   â”‚   â”œâ”€â”€ sessionController.js
+â”‚   â”‚   â”œâ”€â”€ skillController.js
+â”‚   â”‚   â””â”€â”€ userController.js
+â”‚   â”œâ”€â”€ middleware/
+â”‚   â”‚   â””â”€â”€ authMiddleware.js
+â”‚   â”œâ”€â”€ models/
+â”‚   â”‚   â”œâ”€â”€ Exchange.js
+â”‚   â”‚   â”œâ”€â”€ Review.js
+â”‚   â”‚   â”œâ”€â”€ Roadmap.js
+â”‚   â”‚   â”œâ”€â”€ Session.js
+â”‚   â”‚   â”œâ”€â”€ Skill.js
+â”‚   â”‚   â””â”€â”€ User.js
+â”‚   â”œâ”€â”€ routes/
+â”‚   â”‚   â”œâ”€â”€ exchangeRoutes.js
+â”‚   â”‚   â”œâ”€â”€ healthRoutes.js
+â”‚   â”‚   â”œâ”€â”€ reviewRoutes.js
+â”‚   â”‚   â”œâ”€â”€ roadmapRoutes.js
+â”‚   â”‚   â”œâ”€â”€ sessionRoutes.js
+â”‚   â”‚   â”œâ”€â”€ skillRoutes.js
+â”‚   â”‚   â””â”€â”€ userRoutes.js
+â”‚   â”œâ”€â”€ .env                 # Local secrets; do not commit
+â”‚   â”œâ”€â”€ package.json
+â”‚   â”œâ”€â”€ app.js
+â”‚   â””â”€â”€ server.js
+â”‚
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ public/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ assets/
+â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”‚   â””â”€â”€ api.js
+â”‚   â”‚   â”œâ”€â”€ App.jsx
+â”‚   â”‚   â”œâ”€â”€ App.css
+â”‚   â”‚   â”œâ”€â”€ index.css
+â”‚   â”‚   â””â”€â”€ main.jsx
+â”‚   â”œâ”€â”€ index.html
+â”‚   â””â”€â”€ package.json
+â”‚
+â””â”€â”€ README.md
+```
 
 ---
 
-# Security and Validation
+## Security Notes
 
-- Passwords are hashed using bcryptjs.
-- JWT authentication protects private routes.
-- Authentication middleware verifies tokens before allowing access.
-- Users can update or delete only their own skills.
-- Exchange requests are validated to ensure the selected skills belong to the correct users.
-- Invalid exchange status changes are rejected.
-- Environment variables are used to protect sensitive configuration.
+- Passwords are hashed using `bcryptjs`; plain-text passwords are not stored.
+- Protected API routes use JWT authentication through the `protect` middleware.
+- Skill, roadmap, exchange, session, and review controllers check relevant ownership or participant rules before allowing sensitive actions.
+- Keep `.env` out of version control. Never publish database credentials or JWT secrets.
+- Use strong, private values for `MONGO_URI` and `JWT_SECRET` in any deployed environment.
 
 ---
 
-# Future Enhancements
+## Future Enhancements
 
-- Real-time chat between exchange participants.
-- User ratings and reviews.
-- Email notifications for exchange requests.
-- Admin dashboard for platform management.
-- Video sessions for online skill exchange.
+Possible future improvements include a dedicated administrator dashboard, a review and rating interface in the frontend, email notifications for exchange requests and scheduled sessions, real-time chat, calendar integration, and deployment of the frontend and backend to production hosting services.
 
 ---
 
-# Conclusion
+## Repository
 
-SkillSwap provides a platform for collaborative learning through skill exchange. It connects people who want to teach with people who want to learn and encourages knowledge sharing.
-
-The project demonstrates full-stack application development using React, Node.js, Express.js, MongoDB, REST APIs, JWT authentication, and frontend-backend integration.
+GitHub: [SkillSwap â€“ Capstone Project](https://github.com/Rakhii17/Skill-Swap_Capstone)
 
 ---
 
-**GitHub Repository:** https://github.com/Rakhii17/Skill-Swap_Capstone
+## Conclusion
+
+SkillSwap demonstrates a full-stack peer-to-peer learning platform built with React, Node.js, Express, MongoDB, and JWT authentication. It brings together skill discovery, exchange requests, session scheduling, reviews, and milestone-based learning roadmaps to support collaborative learning and knowledge sharing.

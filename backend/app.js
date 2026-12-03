@@ -7,6 +7,7 @@ const skillRoutes = require("./routes/skillRoutes");
 const exchangeRoutes = require("./routes/exchangeRoutes");
 const sessionRoutes = require("./routes/sessionRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
+const roadmapRoutes = require("./routes/roadmapRoutes");
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/skills", skillRoutes);
 app.use("/api/exchanges", exchangeRoutes);
 app.use("/api/sessions", sessionRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/roadmaps", roadmapRoutes);
 
 app.use((req, res) => {
     res.status(404).json({

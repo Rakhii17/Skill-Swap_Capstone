@@ -60,6 +60,19 @@ function App() {
     const [skills, setSkills] = useState([]);
     const [mySkills, setMySkills] = useState([]);
     const [requests, setRequests] = useState([]);
+    const [sessions, setSessions] = useState([]);
+    const [scheduleExchange, setScheduleExchange] = useState("");
+    const [sessionDate, setSessionDate] = useState("");
+    const [sessionTime, setSessionTime] = useState("");
+    const [sessionDuration, setSessionDuration] = useState(60);
+    const [meetingLink, setMeetingLink] = useState("");
+
+    // Learning Roadmap states
+    const [roadmaps, setRoadmaps] = useState([]);
+    const [roadmapTitle, setRoadmapTitle] = useState("");
+    const [roadmapDescription, setRoadmapDescription] = useState("");
+    const [roadmapDuration, setRoadmapDuration] = useState(30);
+    const [milestoneText, setMilestoneText] = useState("");
 
     const [search, setSearch] = useState("");
 
@@ -120,6 +133,24 @@ function App() {
         }
     };
 
+    const loadSessions = async () => {
+        try {
+            const response = await API.get("/sessions");
+            setSessions(response.data.sessions || []);
+        } catch (error) {
+            setMessage(error.response?.data?.message || "Unable to load sessions");
+        }
+    };
+
+    const loadRoadmaps = async () => {
+        try {
+            const response = await API.get("/roadmaps");
+            setRoadmaps(response.data.roadmaps || []);
+        } catch (error) {
+            setMessage("Unable to load learning roadmaps");
+        }
+    };
+
     useEffect(() => {
         if (token) {
             const loadData = async () => {
@@ -142,6 +173,12 @@ function App() {
 
                     const requestResponse = await API.get("/exchanges");
                     setRequests(requestResponse.data.requests || []);
+
+                    const roadmapResponse = await API.get("/roadmaps");
+                    setRoadmaps(roadmapResponse.data.roadmaps || []);
+
+                    const sessionResponse = await API.get("/sessions");
+                    setSessions(sessionResponse.data.sessions || []);
 
                 } catch (error) {
                     localStorage.removeItem("token");
@@ -213,6 +250,74 @@ function App() {
         }
     };
 
+    // Create a new learning roadmap
+    const createRoadmap = async (e) => {
+        e.preventDefault();
+
+        const milestones = milestoneText
+            .split("\n")
+            .map((item) => item.trim())
+            .filter((item) => item !== "")
+            .map((item) => ({ title: item }));
+
+        if (milestones.length === 0) {
+            setMessage("Please add at least one milestone");
+            return;
+        }
+
+        try {
+            await API.post("/roadmaps", {
+                title: roadmapTitle,
+                description: roadmapDescription,
+                duration: Number(roadmapDuration),
+                milestones
+            });
+
+            setMessage("Learning roadmap created successfully!");
+            setRoadmapTitle("");
+            setRoadmapDescription("");
+            setRoadmapDuration(30);
+            setMilestoneText("");
+            await loadRoadmaps();
+        } catch (error) {
+            setMessage(
+                error.response?.data?.message || "Unable to create roadmap"
+            );
+        }
+    };
+
+    // Mark a milestone as completed or incomplete
+    const toggleMilestone = async (roadmapId, milestoneId, completed) => {
+        try {
+            await API.patch(
+                `/roadmaps/${roadmapId}/milestones/${milestoneId}`,
+                { completed: !completed }
+            );
+            await loadRoadmaps();
+        } catch (error) {
+            setMessage(
+                error.response?.data?.message || "Unable to update milestone"
+            );
+        }
+    };
+
+    // Delete a roadmap
+    const deleteRoadmap = async (id) => {
+        if (!window.confirm("Are you sure you want to delete this roadmap?")) {
+            return;
+        }
+
+        try {
+            await API.delete(`/roadmaps/${id}`);
+            setMessage("Roadmap deleted successfully!");
+            await loadRoadmaps();
+        } catch (error) {
+            setMessage(
+                error.response?.data?.message || "Unable to delete roadmap"
+            );
+        }
+    };
+
     const searchSkills = async () => {
         try {
             const response = await API.get("/skills/search", {
@@ -253,6 +358,51 @@ function App() {
         }
     };
 
+    const createSession = async (e) => {
+        e.preventDefault();
+
+        if (!scheduleExchange || !sessionDate || !sessionTime) {
+            setMessage("Please select an accepted request, date, and time");
+            return;
+        }
+
+        try {
+            const date = new Date(`${sessionDate}T${sessionTime}`).toISOString();
+
+            await API.post("/sessions", {
+                exchange: scheduleExchange,
+                date,
+                duration: Number(sessionDuration),
+                meetingLink
+            });
+
+            setMessage("Learning session scheduled successfully!");
+            setScheduleExchange("");
+            setSessionDate("");
+            setSessionTime("");
+            setSessionDuration(60);
+            setMeetingLink("");
+            await loadSessions();
+        } catch (error) {
+            setMessage(error.response?.data?.message || "Unable to schedule session");
+        }
+    };
+
+    const updateSessionStatus = async (sessionId, status) => {
+        try {
+            await API.patch(`/sessions/${sessionId}`, { status });
+            setMessage(`Session marked as ${status}!`);
+            await loadSessions();
+        } catch (error) {
+            setMessage(error.response?.data?.message || "Unable to update session");
+        }
+    };
+
+    const openScheduleForm = (exchangeId) => {
+        setScheduleExchange(exchangeId);
+        document.getElementById("sessions")?.scrollIntoView({ behavior: "smooth" });
+    };
+
     const updateRequest = async (id, status) => {
         try {
             await API.put(`/exchanges/${id}`, { status });
@@ -277,6 +427,8 @@ function App() {
         setSkills([]);
         setMySkills([]);
         setRequests([]);
+        setSessions([]);
+        setRoadmaps([]);
         setMessage("Logged out successfully");
     };
 
@@ -423,6 +575,12 @@ function App() {
                     </a>
                     <a href="#requests" className="nav-link">
                         <span>⇄</span> My Requests
+                    </a>
+                    <a href="#sessions" className="nav-link">
+                        <span>◷</span> My Sessions
+                    </a>
+                    <a href="#roadmaps" className="nav-link">
+                        <span>✧</span> Learning Roadmap
                     </a>
                 </nav>
 
@@ -703,6 +861,224 @@ function App() {
                     )}
                 </section>
 
+                <section className="content-section" id="roadmaps">
+                    <div className="section-heading">
+                        <div>
+                            <span className="eyebrow">PLAN • PRACTICE • PROGRESS</span>
+                            <h2>My learning roadmaps</h2>
+                            <p>Set a learning goal, break it into milestones and track your progress.</p>
+                        </div>
+                        <div className="heading-icon">✧</div>
+                    </div>
+
+                    <div className="panel">
+                        <form className="skill-form-grid" onSubmit={createRoadmap}>
+                            <div className="form-group full-width">
+                                <label>Learning goal *</label>
+                                <input
+                                    placeholder="e.g. Learn Java in 30 Days"
+                                    value={roadmapTitle}
+                                    onChange={(e) => setRoadmapTitle(e.target.value)}
+                                    required
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label>Duration (days) *</label>
+                                <input
+                                    type="number"
+                                    min="1"
+                                    value={roadmapDuration}
+                                    onChange={(e) => setRoadmapDuration(e.target.value)}
+                                    required
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label>Description</label>
+                                <input
+                                    placeholder="What do you want to achieve?"
+                                    value={roadmapDescription}
+                                    onChange={(e) => setRoadmapDescription(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="form-group full-width">
+                                <label>Milestones * (write one milestone per line)</label>
+                                <textarea
+                                    rows="5"
+                                    placeholder={"Learn Java basics\nPractice loops and conditions\nLearn arrays and strings\nUnderstand OOP\nBuild a mini project"}
+                                    value={milestoneText}
+                                    onChange={(e) => setMilestoneText(e.target.value)}
+                                    required
+                                    style={{ width: "100%", resize: "vertical" }}
+                                />
+                            </div>
+
+                            <div className="full-width">
+                                <button className="primary-btn" type="submit">
+                                    + Create Learning Roadmap
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "18px", marginTop: "22px" }}>
+                        {roadmaps.map((roadmap) => {
+                            const completedCount = roadmap.milestones.filter((item) => item.completed).length;
+                            const totalCount = roadmap.milestones.length;
+                            const progress = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+
+                            return (
+                                <div className="panel" key={roadmap._id} style={{ padding: "22px" }}>
+                                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
+                                        <div>
+                                            <h3 style={{ margin: "0 0 7px" }}>{roadmap.title}</h3>
+                                            <p style={{ margin: 0, opacity: 0.75, fontSize: "13px" }}>
+                                                {roadmap.duration} days · {roadmap.description || "Your learning journey"}
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            className="reject-btn"
+                                            onClick={() => deleteRoadmap(roadmap._id)}
+                                            aria-label={`Delete ${roadmap.title}`}
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+
+                                    <div style={{ display: "flex", justifyContent: "space-between", margin: "20px 0 8px", fontSize: "13px" }}>
+                                        <strong>Progress</strong>
+                                        <strong>{progress}%</strong>
+                                    </div>
+                                    <div style={{ height: "9px", background: "var(--border, #e8e5ef)", borderRadius: "20px", overflow: "hidden" }}>
+                                        <div style={{ width: `${progress}%`, height: "100%", background: "linear-gradient(90deg, #8b5cf6, #c084fc)", borderRadius: "20px", transition: "width 0.3s ease" }}></div>
+                                    </div>
+                                    <p style={{ fontSize: "12px", margin: "8px 0 16px", opacity: 0.7 }}>
+                                        {completedCount} of {totalCount} milestones completed
+                                    </p>
+
+                                    <div style={{ display: "grid", gap: "10px" }}>
+                                        {roadmap.milestones.map((milestone) => (
+                                            <label key={milestone._id} style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "14px", cursor: "pointer", textDecoration: milestone.completed ? "line-through" : "none", opacity: milestone.completed ? 0.65 : 1 }}>
+                                                <input
+                                                    type="checkbox"
+                                                    checked={milestone.completed}
+                                                    onChange={() => toggleMilestone(roadmap._id, milestone._id, milestone.completed)}
+                                                />
+                                                {milestone.title}
+                                            </label>
+                                        ))}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    {roadmaps.length === 0 && (
+                        <div className="empty-state" style={{ marginTop: "20px" }}>
+                            <div>✧</div>
+                            <h3>No learning roadmaps yet</h3>
+                            <p>Create your first goal above and start tracking your progress.</p>
+                        </div>
+                    )}
+                </section>
+
+                <section className="content-section" id="sessions">
+                    <div className="section-heading">
+                        <div>
+                            <span className="eyebrow">LEARN TOGETHER</span>
+                            <h2>My learning sessions</h2>
+                            <p>Schedule sessions with people whose exchange requests you have accepted.</p>
+                        </div>
+                        <button className="secondary-btn" type="button" onClick={loadSessions}>↻ Refresh</button>
+                    </div>
+
+                    <div className="panel session-form-panel">
+                        <h3>Schedule a new session</h3>
+                        <form className="skill-form-grid session-form-grid" onSubmit={createSession}>
+                            <div className="form-group full-width">
+                                <label>Accepted exchange request *</label>
+                                <select value={scheduleExchange} onChange={(e) => setScheduleExchange(e.target.value)} required>
+                                    <option value="">Select an accepted exchange</option>
+                                    {requests.filter((request) => request.status === "accepted").map((request) => (
+                                        <option key={request._id} value={request._id}>
+                                            {(request.sender?._id === currentUser?._id ? request.receiver?.name : request.sender?.name) || "SkillSwap member"} — {request.skillOffered?.skillName || "Skill"} / {request.skillRequested?.skillName || "Skill"}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div className="form-group">
+                                <label>Date *</label>
+                                <input type="date" value={sessionDate} onChange={(e) => setSessionDate(e.target.value)} required />
+                            </div>
+                            <div className="form-group">
+                                <label>Time *</label>
+                                <input type="time" value={sessionTime} onChange={(e) => setSessionTime(e.target.value)} required />
+                            </div>
+                            <div className="form-group">
+                                <label>Duration</label>
+                                <select value={sessionDuration} onChange={(e) => setSessionDuration(e.target.value)}>
+                                    <option value="30">30 minutes</option>
+                                    <option value="45">45 minutes</option>
+                                    <option value="60">60 minutes</option>
+                                    <option value="90">90 minutes</option>
+                                    <option value="120">120 minutes</option>
+                                </select>
+                            </div>
+                            <div className="form-group">
+                                <label>Meeting link (optional)</label>
+                                <input type="url" placeholder="https://meet.google.com/..." value={meetingLink} onChange={(e) => setMeetingLink(e.target.value)} />
+                            </div>
+                            <div className="full-width">
+                                <button className="primary-btn" type="submit">＋ Schedule Learning Session</button>
+                            </div>
+                        </form>
+                        {requests.filter((request) => request.status === "accepted").length === 0 && (
+                            <p className="session-hint">You need an accepted exchange request before scheduling a session.</p>
+                        )}
+                    </div>
+
+                    <div className="session-list">
+                        {sessions.length === 0 ? (
+                            <div className="empty-state">
+                                <h3>No sessions scheduled yet</h3>
+                                <p>Accept an exchange request and schedule your first learning session.</p>
+                            </div>
+                        ) : sessions.map((session) => {
+                            const exchange = session.exchange || {};
+                            const partner = exchange.sender?._id === currentUser?._id ? exchange.receiver : exchange.sender;
+                            return (
+                                <div className="panel session-card" key={session._id}>
+                                    <div className="session-card-top">
+                                        <div>
+                                            <span className="eyebrow">LEARNING SESSION</span>
+                                            <h3>Session with {partner?.name || "SkillSwap member"}</h3>
+                                            <p>{exchange.skillOffered?.skillName || "Skill exchange"} · {exchange.skillRequested?.skillName || ""}</p>
+                                        </div>
+                                        <span className={`status-badge ${session.status}`}>{session.status}</span>
+                                    </div>
+                                    <div className="session-details">
+                                        <span>📅 {new Date(session.date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span>
+                                        <span>🕒 {new Date(session.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                                        <span>⏱ {session.duration || 60} minutes</span>
+                                    </div>
+                                    {session.meetingLink && (
+                                        <a className="session-meeting-link" href={session.meetingLink} target="_blank" rel="noreferrer">Join meeting ↗</a>
+                                    )}
+                                    {session.status === "scheduled" && (
+                                        <div className="session-actions">
+                                            <button className="accept-btn" type="button" onClick={() => updateSessionStatus(session._id, "completed")}>✓ Mark Completed</button>
+                                            <button className="reject-btn" type="button" onClick={() => updateSessionStatus(session._id, "cancelled")}>Cancel Session</button>
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+
                 <section className="content-section" id="requests">
                     <div className="section-heading">
                         <div>
@@ -769,12 +1145,20 @@ function App() {
                                     )}
 
                                     {request.status === "accepted" && (
-                                        <button
-                                            className="accept-btn"
-                                            onClick={() => updateRequest(request._id, "completed")}
-                                        >
-                                            ✓ Mark as Completed
-                                        </button>
+                                        <div className="request-buttons">
+                                            <button
+                                                className="accept-btn"
+                                                onClick={() => openScheduleForm(request._id)}
+                                            >
+                                                ◷ Schedule Session
+                                            </button>
+                                            <button
+                                                className="secondary-btn"
+                                                onClick={() => updateRequest(request._id, "completed")}
+                                            >
+                                                ✓ Mark Exchange Completed
+                                            </button>
+                                        </div>
                                     )}
                                 </div>
                             </div>
@@ -817,12 +1201,20 @@ function App() {
                                     </span>
 
                                     {request.status === "accepted" && (
-                                        <button
-                                            className="accept-btn"
-                                            onClick={() => updateRequest(request._id, "completed")}
-                                        >
-                                            ✓ Mark as Completed
-                                        </button>
+                                        <div className="request-buttons">
+                                            <button
+                                                className="accept-btn"
+                                                onClick={() => openScheduleForm(request._id)}
+                                            >
+                                                ◷ Schedule Session
+                                            </button>
+                                            <button
+                                                className="secondary-btn"
+                                                onClick={() => updateRequest(request._id, "completed")}
+                                            >
+                                                ✓ Mark Exchange Completed
+                                            </button>
+                                        </div>
                                     )}
                                 </div>
                             </div>

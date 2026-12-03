@@ -1425,3 +1425,388 @@ body.dark-mode .message-banner {
         transition-duration: 0.01ms !important;
     }
 }
+.exchange-action {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+.exchange-action button {
+    position: relative;
+    z-index: 6;
+    pointer-events: auto;
+    cursor: pointer;
+}
+/* Learning Roadmap checkbox alignment */
+#roadmaps input[type="checkbox"] {
+    width: 18px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    flex: 0 0 18px;
+    accent-color: #8065e9;
+}
+
+/* ================================
+   LEARNING ROADMAP DESIGN
+================================ */
+
+#roadmaps .section-heading {
+    margin-bottom: 22px;
+}
+
+#roadmaps .panel {
+    border-radius: 18px;
+    border: 1px solid #e9e4f5;
+    box-shadow: 0 5px 20px rgba(65, 45, 120, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#roadmaps .panel:hover {
+    box-shadow: 0 12px 28px rgba(65, 45, 120, 0.10);
+}
+
+#roadmaps input,
+#roadmaps textarea {
+    border-radius: 11px;
+    background: #fcfbff;
+}
+
+#roadmaps textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#roadmaps .primary-btn {
+    padding: 13px 22px;
+    border-radius: 11px;
+}
+
+#roadmaps .reject-btn {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#roadmaps .reject-btn:hover {
+    transform: translateY(-2px);
+    background: #ffe0e4;
+}
+
+#roadmaps input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #674bd6;
+    cursor: pointer;
+}
+
+#roadmaps h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+#roadmaps .panel + div {
+    margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+    #roadmaps .panel {
+        padding: 17px;
+    }
+
+    #roadmaps .primary-btn {
+        width: 100%;
+    }
+}
+/* Learning Roadmap - Dark Mode Improvements */
+
+body.dark-mode #roadmaps .form-group label {
+    color: #e3ddf5;
+}
+
+body.dark-mode #roadmaps input,
+body.dark-mode #roadmaps textarea {
+    background: #302d43;
+    color: #f1edff;
+    border-color: #51496b;
+}
+
+body.dark-mode #roadmaps input::placeholder,
+body.dark-mode #roadmaps textarea::placeholder {
+    color: #aaa3c1;
+}
+
+body.dark-mode #roadmaps .panel {
+    background: #242132;
+    border-color: #49445e;
+    color: #eeeafc;
+}
+
+body.dark-mode #roadmaps p {
+    color: #bcb5d0;
+}
+
+body.dark-mode #roadmaps input[type="checkbox"] {
+    accent-color: #9878ff;
+}
+
+/* ================================
+   SESSION SCHEDULING
+================================ */
+
+.session-form-panel {
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.session-form-panel h3 {
+    margin: 0 0 20px;
+}
+
+.session-form-grid select,
+.session-form-grid input {
+    width: 100%;
+}
+
+.session-hint {
+    margin: 14px 0 0;
+    color: var(--text-muted, #888);
+    font-size: 13px;
+}
+
+.session-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.session-card {
+    padding: 22px;
+}
+
+.session-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.session-card-top h3 {
+    margin: 8px 0 5px;
+}
+
+.session-card-top p {
+    margin: 0;
+    opacity: 0.72;
+    font-size: 13px;
+}
+
+.session-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    margin: 20px 0 14px;
+    font-size: 13px;
+}
+
+.session-meeting-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #9878ff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.session-meeting-link:hover {
+    text-decoration: underline;
+}
+
+.session-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.status-badge.scheduled {
+    background: #e9e2ff;
+    color: #6744c5;
+}
+
+.status-badge.completed {
+    background: #dff5e8;
+    color: #23834c;
+}
+
+.status-badge.cancelled {
+    background: #ffe5e7;
+    color: #bd4552;
+}
+
+body.dark-mode .session-form-panel,
+body.dark-mode .session-card {
+    background: #242132;
+    border-color: #49445e;
+    color: #eeeafc;
+}
+
+body.dark-mode .session-form-panel input,
+body.dark-mode .session-form-panel select {
+    background: #302d43;
+    color: #f1edff;
+    border-color: #51496b;
+}
+
+body.dark-mode .session-hint {
+    color: #bcb5d0;
+}
+
+@media (max-width: 600px) {
+    .session-form-panel,
+    .session-card {
+        padding: 17px;
+    }
+
+    .session-card-top {
+        flex-direction: column;
+    }
+
+    .session-actions button {
+        flex: 1 1 100%;
+    }
+}
+
+/* ===== SKILLSWAP LOGIN & REGISTER PAGE POLISH ===== */
+
+.auth-page {
+    min-height: 100vh;
+    color: #24233a;
+    background: #f7f6fc;
+}
+
+.auth-decoration {
+    padding: 48px 8%;
+}
+
+.auth-intro {
+    width: 100%;
+    max-width: 650px;
+}
+
+.auth-intro h1 {
+    max-width: 650px;
+    font-size: clamp(38px, 4.2vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+}
+
+.auth-intro p {
+    max-width: 440px;
+}
+
+.auth-side {
+    background: linear-gradient(145deg, #faf9ff, #f0edfb);
+    padding: 48px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px;
+    background: #fff;
+    border: 1px solid #ebe7f6;
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(57, 42, 112, 0.09);
+}
+
+.auth-card .eyebrow {
+    color: #7056d5;
+}
+
+.auth-card h2 {
+    color: #24233a;
+    font-size: clamp(25px, 2.2vw, 30px);
+    line-height: 1.25;
+}
+
+.auth-card .auth-subtitle {
+    color: #77748b;
+    line-height: 1.6;
+}
+
+.auth-card .form-group label {
+    color: #49475e;
+}
+
+.auth-card input {
+    background: #faf9fd;
+    color: #302e45;
+    border: 1px solid #e5e1ef;
+    min-height: 48px;
+}
+
+.auth-card input::placeholder {
+    color: #a09caf;
+}
+
+.auth-card input:focus {
+    background: #fff;
+    border-color: #8065e9;
+    box-shadow: 0 0 0 4px rgba(128, 101, 233, 0.12);
+}
+
+.auth-card .auth-submit {
+    min-height: 49px;
+    margin-top: 12px;
+}
+
+.auth-card .auth-switch {
+    color: #77748b;
+}
+
+/* Keep login readable when dashboard dark mode is active */
+
+body.dark-mode .auth-page {
+    color: #24233a;
+    background: #f7f6fc;
+}
+
+body.dark-mode .auth-side {
+    background: linear-gradient(145deg, #faf9ff, #f0edfb);
+}
+
+body.dark-mode .auth-card {
+    background: #fff;
+    border-color: #ebe7f6;
+    color: #24233a;
+}
+
+body.dark-mode .auth-card h2 {
+    color: #24233a;
+}
+
+body.dark-mode .auth-card .auth-subtitle,
+body.dark-mode .auth-card .auth-switch {
+    color: #77748b;
+}
+
+body.dark-mode .auth-card .form-group label {
+    color: #49475e;
+}
+
+body.dark-mode .auth-card input {
+    background: #faf9fd;
+    color: #302e45;
+    border-color: #e5e1ef;
+}
+
+@media (max-width: 750px) {
+    .auth-side {
+        background: #f7f6fc;
+        padding: 28px 20px;
+    }
+
+    .auth-card {
+        max-width: 480px;
+        padding: 30px 24px;
+    }
+}
